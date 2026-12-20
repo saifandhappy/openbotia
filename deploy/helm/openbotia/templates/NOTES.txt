@@ -1,0 +1,7 @@
+OpenBotia has been rendered with {{ if .Values.bot.cluster.enabled }}{{ .Values.bot.cluster.workers }} shard workers covering {{ .Values.bot.cluster.shards }} shards{{ else }}a single bot worker{{ end }}.
+
+Runtime credentials are not included in this chart. Create the referenced secret with
+{{ .Values.secrets.keys.databaseUrl }} and {{ .Values.secrets.keys.redisUrl }}{{ if .Values.bot.enabled }} (plus {{ .Values.secrets.keys.discordToken }} for gateway access){{ end }}, or set secrets.create=true with values supplied through a protected values file or CI secret injection.
+
+The forward-only migration runs as a pre-install/pre-upgrade hook. StatefulSet partition
+{{ .Values.bot.cluster.rollout.partition }} controls staged shard-worker rollouts.

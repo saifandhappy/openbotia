@@ -1,0 +1,41 @@
+{
+  "name": "openbotia",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc -b --pretty false",
+    "typecheck:tests": "tsc -p tsconfig.tests.json --pretty false",
+    "test:node-tools": "node --test tools/repository.test.mjs && pnpm --filter @openbotia/load-tools test && pnpm --filter @openbotia/helm-assets test",
+    "load:smoke": "pnpm --filter @openbotia/load-tools smoke",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:all": "pnpm test && pnpm test:node-tools",
+    "build:all": "pnpm build && pnpm --filter @openbotia/web-app build",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm typecheck:tests && pnpm test:all",
+    "dev:api": "pnpm --filter @openbotia/api dev",
+    "dev:bot": "pnpm --filter @openbotia/bot dev",
+    "dev:jobs": "pnpm --filter @openbotia/jobs dev",
+    "dev:web": "pnpm --filter @openbotia/web-app dev",
+    "db:migrate": "pnpm --filter @openbotia/db migrate",
+    "helm:test": "pnpm --filter @openbotia/helm-assets test"
+  },
+  "devDependencies": {
+    "@eslint/js": "latest",
+    "@types/node": "latest",
+    "eslint": "latest",
+    "eslint-config-prettier": "latest",
+    "prettier": "latest",
+    "typescript": "^6.0.0",
+    "typescript-eslint": "latest",
+    "vitest": "latest"
+  }
+}

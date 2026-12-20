@@ -1,0 +1,33 @@
+{
+  "name": "@openbotia/api",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc -b --pretty false",
+    "test": "vitest run --config vitest.config.ts",
+    "openapi": "pnpm build && node dist/export-openapi.js && prettier --write openapi/openapi.json",
+    "start": "node dist/index.js",
+    "dev": "pnpm build && node dist/index.js"
+  },
+  "dependencies": {
+    "@openbotia/catalog": "workspace:*",
+    "@openbotia/core": "workspace:*",
+    "@openbotia/db": "workspace:*",
+    "@openbotia/info": "workspace:*",
+    "@openbotia/sdk": "workspace:*",
+    "@openbotia/web": "workspace:*",
+    "@fastify/cookie": "latest",
+    "@fastify/cors": "latest",
+    "@fastify/helmet": "latest",
+    "@fastify/rate-limit": "latest",
+    "@fastify/swagger": "latest",
+    "fastify": "latest",
+    "zod": "latest"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.0",
+    "vitest": "latest"
+  }
+}

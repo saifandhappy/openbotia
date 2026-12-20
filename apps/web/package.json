@@ -1,0 +1,27 @@
+{
+  "name": "@openbotia/web-app",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build && node scripts/copy-static.mjs",
+    "start": "node .next/standalone/apps/web/server.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit --pretty false",
+    "test": "vitest run --config vitest.config.ts"
+  },
+  "dependencies": {
+    "@openbotia/sdk": "workspace:*",
+    "@openbotia/web": "workspace:*",
+    "next": "latest",
+    "react": "latest",
+    "react-dom": "latest"
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "typescript": "^6.0.0",
+    "vitest": "latest"
+  }
+}

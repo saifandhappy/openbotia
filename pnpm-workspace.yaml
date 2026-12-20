@@ -1,0 +1,12 @@
+packages:
+  - apps/*
+  - packages/*
+  - modules/*/*
+  - tools/*
+  - deploy/helm
+
+strictPeerDependencies: true
+saveExact: true
+
+allowBuilds:
+  msgpackr-extract: true

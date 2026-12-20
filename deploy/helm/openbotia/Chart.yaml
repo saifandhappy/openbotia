@@ -1,0 +1,9 @@
+apiVersion: v2
+name: openbotia
+description: A production-oriented, optionally clustered OpenBotia deployment
+type: application
+version: 0.1.0
+appVersion: 0.0.1
+kubeVersion: ">=1.29.0-0"
+annotations:
+  artifacthub.io/category: integration-delivery

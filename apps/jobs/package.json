@@ -1,0 +1,20 @@
+{
+  "name": "@openbotia/jobs",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc -b --pretty false",
+    "dev": "pnpm build && node dist/index.js",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@openbotia/core": "workspace:*",
+    "@openbotia/db": "workspace:*",
+    "bullmq": "latest",
+    "ioredis": "latest",
+    "pino": "latest",
+    "zod": "latest"
+  }
+}

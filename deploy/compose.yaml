@@ -1,0 +1,109 @@
+name: openbotia
+
+x-database: &database
+  DATABASE_URL: postgresql://${POSTGRES_USER:-openbotia}:${POSTGRES_PASSWORD:-change-me}@postgres:5432/${POSTGRES_DB:-openbotia}
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-openbotia}
+      POSTGRES_USER: ${POSTGRES_USER:-openbotia}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U ${POSTGRES_USER:-openbotia} -d ${POSTGRES_DB:-openbotia}
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  migrate:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: migrate
+    environment: *database
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  bot:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: bot
+    environment:
+      <<: *database
+      DISCORD_APPLICATION_ID: ${DISCORD_APPLICATION_ID:-1}
+      DISCORD_TOKEN: ${DISCORD_TOKEN:-}
+      REGISTER_SLASH_COMMANDS: ${REGISTER_SLASH_COMMANDS:-true}
+      BOT_NAME: ${BOT_NAME:-OpenBotia}
+      OPENBOTIA_VERSION: ${OPENBOTIA_VERSION:-0.0.1}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      HEALTH_PORT: 8080
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    ports:
+      - "${HEALTH_PORT:-8080}:8080"
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:8080/readyz').then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))"
+      interval: 15s
+      timeout: 5s
+      retries: 4
+      start_period: 20s
+    restart: unless-stopped
+
+  jobs:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: jobs
+    environment:
+      <<: *database
+      REDIS_URL: redis://redis:6379
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      HEALTH_PORT: 8081
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    ports:
+      - "${JOBS_HEALTH_PORT:-8081}:8081"
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:8081/readyz').then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))"
+      interval: 15s
+      timeout: 5s
+      retries: 4
+      start_period: 20s
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
+  redis-data:

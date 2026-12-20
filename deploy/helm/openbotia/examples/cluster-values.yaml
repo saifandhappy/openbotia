@@ -1,0 +1,44 @@
+secrets:
+  existingSecret: openbotia-runtime
+
+bot:
+  cluster:
+    enabled: true
+    shards: 64
+    workers: 8
+    spreadAcrossNodes: true
+    rollout:
+      partition: 7
+  podDisruptionBudget:
+    enabled: true
+    minAvailable: 7
+  resources:
+    requests:
+      cpu: 250m
+      memory: 512Mi
+    limits:
+      memory: 1Gi
+  topologySpreadConstraints:
+    - maxSkew: 1
+      topologyKey: topology.kubernetes.io/zone
+      whenUnsatisfiable: ScheduleAnyway
+      labelSelector:
+        matchLabels:
+          app.kubernetes.io/name: openbotia
+
+jobs:
+  replicaCount: 3
+  podDisruptionBudget:
+    enabled: true
+    minAvailable: 2
+  autoscaling:
+    enabled: true
+    minReplicas: 3
+    maxReplicas: 12
+
+upgrade:
+  rollout:
+    canaryWorkers: 1
+    batchSize: 3
+  verify:
+    enabled: true

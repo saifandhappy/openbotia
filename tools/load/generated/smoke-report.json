@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "profile": "local-smoke",
+  "scale": {
+    "guilds": 10000,
+    "shards": 4,
+    "workers": 1,
+    "targetEventsPerSecond": 100
+  },
+  "events": {
+    "submitted": 200,
+    "completed": 200,
+    "dropped": 0,
+    "queueDrops": 0,
+    "processingFailures": 0,
+    "dropRate": 0,
+    "achievedEventsPerSecond": 98.903,
+    "throughputRatio": 0.989,
+    "maxBacklog": 1
+  },
+  "latency": {
+    "allEvents": {
+      "samples": 200,
+      "minMs": 0.039,
+      "p50Ms": 15.155,
+      "p95Ms": 15.957,
+      "p99Ms": 16.341,
+      "maxMs": 18.546
+    },
+    "commands": {
+      "samples": 20,
+      "minMs": 14.34,
+      "p50Ms": 15.119,
+      "p95Ms": 15.708,
+      "p99Ms": 15.865,
+      "maxMs": 15.865
+    }
+  },
+  "durationSeconds": 2.022,
+  "passed": true,
+  "checks": [
+    {
+      "name": "dropped-events",
+      "actual": 0,
+      "expected": 2,
+      "operator": "less-than-or-equal",
+      "passed": true
+    },
+    {
+      "name": "command-p95",
+      "actual": 15.708,
+      "expected": 250,
+      "operator": "less-than-or-equal",
+      "passed": true
+    },
+    {
+      "name": "event-p99",
+      "actual": 16.341,
+      "expected": 500,
+      "operator": "less-than-or-equal",
+      "passed": true
+    },
+    {
+      "name": "drop-rate",
+      "actual": 0,
+      "expected": 0.01,
+      "operator": "less-than-or-equal",
+      "passed": true
+    },
+    {
+      "name": "throughput-ratio",
+      "actual": 0.989,
+      "expected": 0.98,
+      "operator": "greater-than-or-equal",
+      "passed": true
+    },
+    {
+      "name": "max-backlog",
+      "actual": 1,
+      "expected": 100,
+      "operator": "less-than-or-equal",
+      "passed": true
+    }
+  ],
+  "sampleFailures": [],
+  "generatedAt": "2026-12-19T17:24:58.823Z"
+}

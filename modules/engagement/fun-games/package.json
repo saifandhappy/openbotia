@@ -1,0 +1,20 @@
+{
+  "name": "@openbotia/fun-games",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc -b --pretty false"
+  },
+  "dependencies": {
+    "@openbotia/core": "workspace:*",
+    "zod": "latest"
+  }
+}

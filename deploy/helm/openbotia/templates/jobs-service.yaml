@@ -1,0 +1,19 @@
+{{- if .Values.jobs.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "openbotia.fullname" . }}-jobs
+  labels:
+    {{- include "openbotia.labels" . | nindent 4 }}
+    app.kubernetes.io/component: jobs
+spec:
+  type: {{ .Values.jobs.service.type }}
+  ports:
+    - name: health
+      port: {{ .Values.jobs.service.port }}
+      targetPort: health
+      protocol: TCP
+  selector:
+    {{- include "openbotia.selectorLabels" . | nindent 4 }}
+    app.kubernetes.io/component: jobs
+{{- end }}

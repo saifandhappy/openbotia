@@ -1,0 +1,114 @@
+{{- if and .Values.bot.enabled (not .Values.bot.cluster.enabled) }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "openbotia.fullname" . }}-bot
+  labels:
+    {{- include "openbotia.labels" . | nindent 4 }}
+    app.kubernetes.io/component: bot
+spec:
+  replicas: {{ .Values.bot.replicaCount }}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  selector:
+    matchLabels:
+      {{- include "openbotia.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: bot
+  template:
+    metadata:
+      annotations:
+        checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
+        {{- with .Values.bot.podAnnotations }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+      labels:
+        {{- include "openbotia.selectorLabels" . | nindent 8 }}
+        app.kubernetes.io/component: bot
+        {{- with .Values.bot.podLabels }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+    spec:
+      serviceAccountName: {{ include "openbotia.serviceAccountName" . }}
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      securityContext:
+        {{- toYaml .Values.bot.podSecurityContext | nindent 8 }}
+      terminationGracePeriodSeconds: {{ .Values.bot.terminationGracePeriodSeconds }}
+      containers:
+        - name: bot
+          image: {{ include "openbotia.image" (dict "root" . "component" "bot" "override" .Values.bot.image "suffix" "bot") | quote }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          {{- with .Values.bot.command }}
+          command:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.bot.args }}
+          args:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          envFrom:
+            {{- include "openbotia.podEnvFrom" . | nindent 12 }}
+          env:
+            - name: HEALTH_PORT
+              value: {{ .Values.bot.healthPort | quote }}
+            - name: OPENBOTIA_CLUSTER_ENABLED
+              value: "false"
+            - name: OPENBOTIA_SHARD_COUNT
+              value: "1"
+            - name: OPENBOTIA_SHARD_WORKER_COUNT
+              value: "1"
+            - name: OPENBOTIA_SHARD_WORKER_INDEX
+              value: "0"
+          ports:
+            - name: health
+              containerPort: {{ .Values.bot.healthPort }}
+              protocol: TCP
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: health
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 6
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: health
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 6
+          {{- if gt (int .Values.bot.preStopSeconds) 0 }}
+          lifecycle:
+            preStop:
+              exec:
+                command:
+                  - /bin/sh
+                  - -ec
+                  - sleep {{ .Values.bot.preStopSeconds }}
+          {{- end }}
+          resources:
+            {{- toYaml .Values.bot.resources | nindent 12 }}
+          securityContext:
+            {{- toYaml .Values.bot.securityContext | nindent 12 }}
+      {{- with .Values.bot.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.bot.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.bot.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.bot.topologySpreadConstraints }}
+      topologySpreadConstraints:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+{{- end }}

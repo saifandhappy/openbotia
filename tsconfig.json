@@ -1,0 +1,14 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./apps/api" },
+    { "path": "./apps/bot" },
+    { "path": "./apps/jobs" },
+    { "path": "./apps/media" },
+    { "path": "./apps/web" },
+    { "path": "./packages/cluster" },
+    { "path": "./packages/testkit" },
+    { "path": "./modules/administration/setup-onboarding" },
+    { "path": "./modules/branding/persona" }
+  ]
+}

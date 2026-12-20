@@ -1,0 +1,41 @@
+{{- if and .Values.tests.enabled .Values.bot.enabled }}
+apiVersion: v1
+kind: Pod
+metadata:
+  name: {{ include "openbotia.fullname" . }}-test
+  labels:
+    {{- include "openbotia.labels" . | nindent 4 }}
+    app.kubernetes.io/component: chart-test
+  annotations:
+    helm.sh/hook: test
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+spec:
+  restartPolicy: Never
+  serviceAccountName: {{ include "openbotia.serviceAccountName" . }}
+  {{- with .Values.imagePullSecrets }}
+  imagePullSecrets:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  containers:
+    - name: readiness
+      image: {{ include "openbotia.image" (dict "root" . "component" "bot" "override" .Values.bot.image "suffix" "bot") | quote }}
+      imagePullPolicy: {{ .Values.image.pullPolicy }}
+      command:
+        - node
+        - -e
+        - |
+          (async () => {
+            const response = await fetch(
+              "http://{{ include "openbotia.fullname" . }}-bot:{{ .Values.bot.service.port }}/readyz",
+              { signal: AbortSignal.timeout(10000) },
+            );
+            if (!response.ok) {
+              throw new Error(`readiness check failed: ${response.status}`);
+            }
+          })().catch((error) => {
+            console.error(error);
+            process.exitCode = 1;
+          });
+      securityContext:
+        {{- toYaml .Values.bot.securityContext | nindent 8 }}
+{{- end }}

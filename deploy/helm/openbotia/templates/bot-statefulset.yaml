@@ -1,0 +1,145 @@
+{{- if and .Values.bot.enabled .Values.bot.cluster.enabled }}
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ include "openbotia.fullname" . }}-bot
+  labels:
+    {{- include "openbotia.labels" . | nindent 4 }}
+    app.kubernetes.io/component: bot
+spec:
+  serviceName: {{ include "openbotia.fullname" . }}-bot
+  replicas: {{ .Values.bot.cluster.workers }}
+  podManagementPolicy: Parallel
+  updateStrategy:
+    type: RollingUpdate
+    rollingUpdate:
+      partition: {{ .Values.bot.cluster.rollout.partition }}
+  selector:
+    matchLabels:
+      {{- include "openbotia.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: bot
+  template:
+    metadata:
+      annotations:
+        checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
+        {{- with .Values.bot.podAnnotations }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+      labels:
+        {{- include "openbotia.selectorLabels" . | nindent 8 }}
+        app.kubernetes.io/component: bot
+        {{- with .Values.bot.podLabels }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+    spec:
+      serviceAccountName: {{ include "openbotia.serviceAccountName" . }}
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      securityContext:
+        {{- toYaml .Values.bot.podSecurityContext | nindent 8 }}
+      terminationGracePeriodSeconds: {{ .Values.bot.terminationGracePeriodSeconds }}
+      containers:
+        - name: bot
+          image: {{ include "openbotia.image" (dict "root" . "component" "bot" "override" .Values.bot.image "suffix" "bot") | quote }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command:
+            - /bin/sh
+            - -ec
+          args:
+            - |
+              ordinal="${HOSTNAME##*-}"
+              case "${ordinal}" in
+                (*[!0-9]*|'') echo "Expected a StatefulSet pod ordinal in HOSTNAME=${HOSTNAME}" >&2; exit 1 ;;
+              esac
+              export OPENBOTIA_SHARD_WORKER_INDEX="${ordinal}"
+              if [ "${ordinal}" -ne 0 ]; then
+                export REGISTER_SLASH_COMMANDS=false
+              fi
+              {{ if .Values.bot.command }}
+              exec {{ .Values.bot.command | join " " }} {{ .Values.bot.args | join " " }}
+              {{ else }}
+              exec node apps/bot/dist/index.js
+              {{ end }}
+          envFrom:
+            {{- include "openbotia.podEnvFrom" . | nindent 12 }}
+          env:
+            - name: HEALTH_PORT
+              value: {{ .Values.bot.healthPort | quote }}
+            - name: OPENBOTIA_CLUSTER_ENABLED
+              value: "true"
+            - name: OPENBOTIA_SHARD_COUNT
+              value: {{ .Values.bot.cluster.shards | quote }}
+            - name: OPENBOTIA_SHARD_WORKER_COUNT
+              value: {{ .Values.bot.cluster.workers | quote }}
+          ports:
+            - name: health
+              containerPort: {{ .Values.bot.healthPort }}
+              protocol: TCP
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: health
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 6
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: health
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 6
+          startupProbe:
+            httpGet:
+              path: /healthz
+              port: health
+            periodSeconds: 5
+            failureThreshold: 24
+          {{- if gt (int .Values.bot.preStopSeconds) 0 }}
+          lifecycle:
+            preStop:
+              exec:
+                command:
+                  - /bin/sh
+                  - -ec
+                  - sleep {{ .Values.bot.preStopSeconds }}
+          {{- end }}
+          resources:
+            {{- toYaml .Values.bot.resources | nindent 12 }}
+          securityContext:
+            {{- toYaml .Values.bot.securityContext | nindent 12 }}
+      {{- if .Values.bot.cluster.spreadAcrossNodes }}
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                topologyKey: kubernetes.io/hostname
+                labelSelector:
+                  matchLabels:
+                    {{- include "openbotia.selectorLabels" . | nindent 20 }}
+                    app.kubernetes.io/component: bot
+        {{- with .Values.bot.affinity }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+      {{- else }}
+      {{- with .Values.bot.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- end }}
+      {{- with .Values.bot.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.bot.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.bot.topologySpreadConstraints }}
+      topologySpreadConstraints:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+{{- end }}

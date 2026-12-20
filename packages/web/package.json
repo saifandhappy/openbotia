@@ -1,0 +1,27 @@
+{
+  "name": "@openbotia/web",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc -b --pretty false",
+    "test": "vitest run --config vitest.config.ts"
+  },
+  "dependencies": {
+    "@openbotia/core": "workspace:*",
+    "@openbotia/sdk": "workspace:*",
+    "ajv": "latest",
+    "zod": "latest"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.0",
+    "vitest": "latest"
+  }
+}

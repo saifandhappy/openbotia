@@ -1,0 +1,2 @@
+{"schemaVersion":1,"kind":"command","shardId":0,"guildId":"1000","command":"info ping"}
+{"schemaVersion":1,"kind":"messageCreate","shardId":1,"guildId":"1001"}

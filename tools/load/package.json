@@ -1,0 +1,11 @@
+{
+  "name": "@openbotia/load-tools",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "smoke": "node src/cli.mjs --profile profiles/smoke.json",
+    "target": "node src/cli.mjs --profile profiles/cluster.json",
+    "test": "node --test test/*.test.mjs"
+  }
+}

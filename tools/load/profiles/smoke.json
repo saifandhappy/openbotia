@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "name": "local-smoke",
+  "durationSeconds": 2,
+  "eventsPerSecond": 100,
+  "shards": 4,
+  "workers": 1,
+  "guilds": 10000,
+  "concurrency": 32,
+  "maxQueueDepth": 1000,
+  "commandEvery": 10,
+  "requestTimeoutMs": 5000,
+  "thresholds": {
+    "maxCommandP95Ms": 250,
+    "maxEventP99Ms": 500,
+    "maxDroppedEvents": 2,
+    "maxDropRate": 0.01,
+    "minThroughputRatio": 0.98,
+    "maxBacklog": 100
+  }
+}

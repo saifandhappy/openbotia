@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "openbotia.fullname" . }}-config
+  labels:
+    {{- include "openbotia.labels" . | nindent 4 }}
+data:
+  BOT_NAME: {{ .Values.config.botName | quote }}
+  LOG_LEVEL: {{ .Values.config.logLevel | quote }}
+  REGISTER_SLASH_COMMANDS: {{ .Values.config.registerSlashCommands | quote }}
+  OPENBOTIA_VERSION: {{ default .Chart.AppVersion .Values.config.openbotiaVersion | quote }}
+  {{- with .Values.config.discordApplicationId }}
+  DISCORD_APPLICATION_ID: {{ . | quote }}
+  {{- end }}

@@ -1,0 +1,13 @@
+secrets:
+  existingSecret: openbotia-runtime-with-replica
+
+database:
+  readReplica:
+    enabled: true
+
+bot:
+  podDisruptionBudget:
+    enabled: true
+
+jobs:
+  replicaCount: 2

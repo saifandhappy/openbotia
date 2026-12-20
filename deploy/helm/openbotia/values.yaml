@@ -1,0 +1,169 @@
+nameOverride: ""
+fullnameOverride: ""
+
+image:
+  registry: ""
+  repository: openbotia
+  tag: ""
+  pullPolicy: IfNotPresent
+
+imagePullSecrets: []
+
+serviceAccount:
+  create: true
+  automount: false
+  annotations: {}
+  name: ""
+
+secrets:
+  existingSecret: ""
+  create: false
+  discordToken: ""
+  databaseUrl: ""
+  readReplicaUrl: ""
+  redisUrl: ""
+  keys:
+    discordToken: DISCORD_TOKEN
+    databaseUrl: DATABASE_URL
+    readReplicaUrl: DATABASE_READ_REPLICA_URL
+    redisUrl: REDIS_URL
+
+config:
+  botName: OpenBotia
+  discordApplicationId: ""
+  logLevel: info
+  registerSlashCommands: true
+  openbotiaVersion: ""
+
+bot:
+  enabled: true
+  replicaCount: 1
+  image:
+    repository: ""
+    tag: ""
+  command: []
+  args: []
+  service:
+    type: ClusterIP
+    port: 8080
+  healthPort: 8080
+  resources: {}
+  podAnnotations: {}
+  podLabels: {}
+  podSecurityContext:
+    runAsNonRoot: true
+    runAsUser: 1000
+    runAsGroup: 1000
+    fsGroup: 1000
+    seccompProfile:
+      type: RuntimeDefault
+  securityContext:
+    allowPrivilegeEscalation: false
+    capabilities:
+      drop:
+        - ALL
+    readOnlyRootFilesystem: true
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+  topologySpreadConstraints: []
+  terminationGracePeriodSeconds: 30
+  preStopSeconds: 5
+  podDisruptionBudget:
+    enabled: false
+    minAvailable: 1
+  cluster:
+    enabled: false
+    shards: 1
+    workers: 1
+    spreadAcrossNodes: false
+    rollout:
+      partition: 0
+
+jobs:
+  enabled: true
+  replicaCount: 1
+  image:
+    repository: ""
+    tag: ""
+  command: []
+  args: []
+  service:
+    type: ClusterIP
+    port: 8081
+  healthPort: 8081
+  resources: {}
+  podAnnotations: {}
+  podLabels: {}
+  podSecurityContext:
+    runAsNonRoot: true
+    runAsUser: 1000
+    runAsGroup: 1000
+    fsGroup: 1000
+    seccompProfile:
+      type: RuntimeDefault
+  securityContext:
+    allowPrivilegeEscalation: false
+    capabilities:
+      drop:
+        - ALL
+    readOnlyRootFilesystem: true
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+  topologySpreadConstraints: []
+  terminationGracePeriodSeconds: 30
+  preStopSeconds: 5
+  podDisruptionBudget:
+    enabled: false
+    minAvailable: 1
+  autoscaling:
+    enabled: false
+    minReplicas: 1
+    maxReplicas: 10
+    targetCPUUtilizationPercentage: 70
+
+migration:
+  enabled: true
+  image:
+    repository: ""
+    tag: ""
+  command: []
+  args: []
+  backoffLimit: 3
+  activeDeadlineSeconds: 600
+  ttlSecondsAfterFinished: 86400
+  resources: {}
+  podAnnotations: {}
+  podSecurityContext:
+    runAsNonRoot: true
+    runAsUser: 1000
+    runAsGroup: 1000
+    fsGroup: 1000
+    seccompProfile:
+      type: RuntimeDefault
+  securityContext:
+    allowPrivilegeEscalation: false
+    capabilities:
+      drop:
+        - ALL
+    readOnlyRootFilesystem: true
+
+database:
+  readReplica:
+    enabled: false
+
+upgrade:
+  verify:
+    enabled: false
+    backoffLimit: 2
+    activeDeadlineSeconds: 180
+  rollout:
+    canaryWorkers: 1
+    batchSize: 1
+
+networkPolicy:
+  enabled: false
+
+tests:
+  enabled: true

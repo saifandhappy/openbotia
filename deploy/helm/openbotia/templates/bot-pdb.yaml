@@ -1,0 +1,15 @@
+{{- if and .Values.bot.enabled .Values.bot.podDisruptionBudget.enabled }}
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "openbotia.fullname" . }}-bot
+  labels:
+    {{- include "openbotia.labels" . | nindent 4 }}
+    app.kubernetes.io/component: bot
+spec:
+  minAvailable: {{ .Values.bot.podDisruptionBudget.minAvailable }}
+  selector:
+    matchLabels:
+      {{- include "openbotia.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: bot
+{{- end }}

@@ -1,0 +1,23 @@
+{{- if and .Values.jobs.enabled .Values.jobs.autoscaling.enabled }}
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: {{ include "openbotia.fullname" . }}-jobs
+  labels:
+    {{- include "openbotia.labels" . | nindent 4 }}
+    app.kubernetes.io/component: jobs
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: {{ include "openbotia.fullname" . }}-jobs
+  minReplicas: {{ .Values.jobs.autoscaling.minReplicas }}
+  maxReplicas: {{ .Values.jobs.autoscaling.maxReplicas }}
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: {{ .Values.jobs.autoscaling.targetCPUUtilizationPercentage }}
+{{- end }}

@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "image": {
+      "type": "object",
+      "required": ["repository", "pullPolicy"],
+      "properties": {
+        "registry": { "type": "string" },
+        "repository": { "type": "string", "minLength": 1 },
+        "tag": { "type": "string" },
+        "pullPolicy": { "enum": ["Always", "IfNotPresent", "Never"] }
+      }
+    },
+    "secrets": {
+      "type": "object",
+      "properties": {
+        "existingSecret": { "type": "string" },
+        "create": { "type": "boolean" },
+        "discordToken": { "type": "string" },
+        "databaseUrl": { "type": "string" },
+        "readReplicaUrl": { "type": "string" },
+        "redisUrl": { "type": "string" }
+      }
+    },
+    "bot": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "replicaCount": { "type": "integer", "minimum": 1, "maximum": 1000 },
+        "healthPort": { "type": "integer", "minimum": 1, "maximum": 65535 },
+        "cluster": {
+          "type": "object",
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "shards": { "type": "integer", "minimum": 1, "maximum": 65535 },
+            "workers": { "type": "integer", "minimum": 1, "maximum": 65535 },
+            "spreadAcrossNodes": { "type": "boolean" },
+            "rollout": {
+              "type": "object",
+              "properties": {
+                "partition": { "type": "integer", "minimum": 0 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "jobs": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "replicaCount": { "type": "integer", "minimum": 1, "maximum": 1000 },
+        "healthPort": { "type": "integer", "minimum": 1, "maximum": 65535 },
+        "autoscaling": {
+          "type": "object",
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "minReplicas": { "type": "integer", "minimum": 1 },
+            "maxReplicas": { "type": "integer", "minimum": 1 },
+            "targetCPUUtilizationPercentage": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        }
+      }
+    },
+    "database": {
+      "type": "object",
+      "properties": {
+        "readReplica": {
+          "type": "object",
+          "properties": {
+            "enabled": { "type": "boolean" }
+          }
+        }
+      }
+    }
+  }
+}

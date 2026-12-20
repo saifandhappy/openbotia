@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "name": "cluster-target",
+  "durationSeconds": 60,
+  "eventsPerSecond": 5000,
+  "shards": 176,
+  "workers": 16,
+  "guilds": 100000,
+  "concurrency": 512,
+  "maxQueueDepth": 20000,
+  "commandEvery": 12,
+  "requestTimeoutMs": 5000,
+  "thresholds": {
+    "maxCommandP95Ms": 750,
+    "maxEventP99Ms": 2000,
+    "maxDroppedEvents": 10,
+    "maxDropRate": 0.001,
+    "minThroughputRatio": 0.99,
+    "maxBacklog": 5000
+  }
+}

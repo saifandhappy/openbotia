@@ -1,0 +1,11 @@
+{
+  "name": "@openbotia/helm-assets",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint:assets": "node --test test/assets.test.mjs",
+    "format:check": "prettier --ignore-path .prettierignore --check openbotia package.json test",
+    "test": "node --test test/assets.test.mjs"
+  }
+}

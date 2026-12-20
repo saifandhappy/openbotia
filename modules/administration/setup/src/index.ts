@@ -1,0 +1,21 @@
+export { SETUP_SERVICE, setupManifest } from "./manifest.js";
+export {
+  MemorySetupStore,
+  SetupService,
+  presetResources,
+  presetSettings,
+  type ExistingSetupResource,
+  type PlannedResource,
+  type PlannedSetting,
+  type SetupGreetingAdapter,
+  type SetupPermissionsAdapter,
+  type SetupPreset,
+  type SetupResource,
+  type SetupResourceAdapter,
+  type SetupResourceKind,
+  type SetupRun,
+  type SetupSettingsAdapter,
+  type SetupStatus,
+  type SetupStore,
+  type SetupTarget,
+} from "./service.js";

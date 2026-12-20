@@ -1,0 +1,23 @@
+{
+  "name": "@openbotia/bot",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc -b --pretty false",
+    "dev": "pnpm build && node dist/index.js",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@openbotia/catalog": "workspace:*",
+    "@openbotia/core": "workspace:*",
+    "@openbotia/db": "workspace:*",
+    "@openbotia/discord": "workspace:*",
+    "@openbotia/i18n": "workspace:*",
+    "@openbotia/info": "workspace:*",
+    "discord.js": "latest",
+    "pino": "latest",
+    "zod": "latest"
+  }
+}
