@@ -12,9 +12,9 @@
   "dependencies": {
     "@openbotia/core": "workspace:*",
     "@openbotia/db": "workspace:*",
-    "bullmq": "latest",
-    "ioredis": "latest",
-    "pino": "latest",
-    "zod": "latest"
+    "bullmq": "6.7.16",
+    "ioredis": "6.2.0",
+    "pino": "10.4.0",
+    "zod": "4.6.7"
   }
 }

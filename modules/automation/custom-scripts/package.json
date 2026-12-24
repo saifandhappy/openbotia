@@ -16,6 +16,6 @@
   "dependencies": {
     "@openbotia/core": "workspace:*",
     "@openbotia/scripting": "workspace:*",
-    "zod": "latest"
+    "zod": "4.6.7"
   }
 }
