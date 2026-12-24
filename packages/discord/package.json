@@ -16,6 +16,6 @@
   },
   "dependencies": {
     "@openbotia/core": "workspace:*",
-    "discord.js": "latest"
+    "discord.js": "14.28.1"
   }
 }

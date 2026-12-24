@@ -2,6 +2,19 @@
 
 OpenBotia is a self-hostable Discord bot platform in development. A shared catalog defines commands and settings for the bot, API and dashboard. Some modules still need Discord, storage or provider integrations. The project name and license are undecided.
 
+## Current status and known stubs
+
+The workspace compiles 70 modules. The catalog in `packages/catalog/src/index.ts` and the migration discovery in `packages/db/src/migrations.ts` intentionally skip two alternate implementations: `modules/administration/setup-onboarding` (the catalog uses `setup`) and `modules/branding/persona` (the catalog uses `customization`). Both skipped modules remain in the tree and are still compiled by the root `tsconfig.json`.
+
+Several runtime pieces are still placeholders:
+
+- `apps/api/src/runtime.ts` wires `Unavailable*` services for tickets, giveaways, setup, leaderboards and API keys. Session storage, OAuth flow storage, the token vault and guild authorization also stay unavailable until the matching configuration is present. Settings can use PostgreSQL when `DATABASE_URL` is set.
+- `apps/media` defines the worker, queue and object-store contracts. No production `SandboxedMediaAdapter` is configured.
+- `packages/ai` provides provider-neutral primitives and `MissingAiProvider`. No provider adapter is included, so AI features fail with `AiNotConfiguredError` until an operator supplies a configured provider.
+- `apps/jobs` currently registers only the `foundation.health-probe` job.
+
+Docker Compose currently starts PostgreSQL, Redis, `migrate`, `bot` and `jobs`. The API and web app are previewed with the local commands below.
+
 ## Check a fresh checkout
 
 Use Node.js 24 or newer and pnpm 12.30.1. From the repository root, run these commands to install dependencies, compile the workspace and run the checks. You can leave Discord credentials unset. The database tests run in memory.

@@ -17,11 +17,11 @@
   "dependencies": {
     "@openbotia/core": "workspace:*",
     "@openbotia/sdk": "workspace:*",
-    "ajv": "latest",
-    "zod": "latest"
+    "ajv": "8.20.0",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "typescript": "^6.0.0",
-    "vitest": "latest"
+    "vitest": "5.1.2"
   }
 }

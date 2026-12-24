@@ -16,8 +16,8 @@
     "@openbotia/discord": "workspace:*",
     "@openbotia/i18n": "workspace:*",
     "@openbotia/info": "workspace:*",
-    "discord.js": "latest",
-    "pino": "latest",
-    "zod": "latest"
+    "discord.js": "14.28.1",
+    "pino": "10.4.0",
+    "zod": "4.6.7"
   }
 }

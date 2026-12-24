@@ -17,11 +17,11 @@
   },
   "dependencies": {
     "@openbotia/core": "workspace:*",
-    "drizzle-orm": "latest",
-    "pg": "latest"
+    "drizzle-orm": "0.45.4",
+    "pg": "8.23.1"
   },
   "devDependencies": {
     "@electric-sql/pglite": "0.6.3",
-    "@types/pg": "latest"
+    "@types/pg": "8.23.1"
   }
 }
