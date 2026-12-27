@@ -1,6 +1,6 @@
 # OpenBotia
 
-OpenBotia is a self-hostable Discord bot platform in development. A shared catalog defines commands and settings for the bot, API and dashboard. Some modules still need Discord, storage or provider integrations. The project name and license are undecided.
+OpenBotia is a self-hostable Discord bot platform in development. A shared catalog defines commands and settings for the bot, API and dashboard. Some modules still need Discord, storage or provider integrations. The project is released under the MIT License (see [LICENSE](LICENSE)).
 
 ## Current status and known stubs
 
@@ -55,3 +55,7 @@ Each [module](modules/) lives in `modules/<category>/<name>/`. Import it as `@op
 | Change the dashboard or public API          | [Web app](apps/web/src/app/) · [API routes](apps/api/src/routes/) · [SDK](packages/sdk/) · [web schemas](packages/web/)                                                                          |
 | Test one category or module                 | `pnpm test modules/security` or `pnpm test modules/security/antiraid`                                                                                                                            |
 | Deploy or test a release                    | [Compose](deploy/compose.yaml) · [Helm](deploy/helm/openbotia/README.md) · [load tests](tools/load/README.md)                                                                                    |
+
+## License
+
+OpenBotia is released under the [MIT License](LICENSE).
